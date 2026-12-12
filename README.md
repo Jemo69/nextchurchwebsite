@@ -4,6 +4,22 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 - [Authentication](docs/authentication.md)
 
+## Database (Turso)
+
+The app talks to a libSQL database (Turso) through Prisma's libSQL driver adapter.
+It reads two variables, which you can copy from `.env.example` into `.env.local`:
+
+- `TURSO_DATABASE_URL` — `turso db show <db-name> --url`
+- `TURSO_AUTH_TOKEN` — `turso db tokens create <db-name>`
+
+`prisma generate` runs as part of `bun run build`, so the client is never committed.
+To apply the schema to a new database, generate SQL from the schema and pipe it in:
+
+```bash
+bunx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script \
+  | turso db shell <db-name>
+```
+
 ## Getting Started
 
 First, run the development server:
